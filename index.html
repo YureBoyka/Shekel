@@ -23,6 +23,9 @@
                     <h1 class="logo">💰 Shekel</h1>
                 </div>
                 <div class="header-actions">
+                    <button id="installBtn" class="btn-icon" title="Instalar app" style="display: none;">
+                        <span class="icon">📲</span>
+                    </button>
                     <button id="syncBtn" class="btn-icon" title="Sincronizar dados">
                         <span class="icon">🔄</span>
                     </button>
@@ -217,6 +220,66 @@
         <div class="modal-content">
             <span class="modal-close">&times;</span>
             <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Modal de Instruções iOS -->
+    <div id="iosInstructionsModal" class="ios-instructions">
+        <div class="ios-modal-content">
+            <div class="ios-modal-header">
+                <h2>📱 Instalar Shekel no iPhone/iPad</h2>
+                <button class="ios-close-btn" onclick="app.closeIOSInstructions()">&times;</button>
+            </div>
+
+            <div class="ios-info-message">
+                💡 Abra este site no Safari e siga os passos abaixo para instalar como app nativo
+            </div>
+            
+            <div class="instruction-step">
+                <div class="step-number">1️⃣</div>
+                <div class="step-content">
+                    <div class="step-title">Abra no Safari</div>
+                    <div class="step-description">Use o navegador Safari (não funciona em Chrome ou Firefox)</div>
+                </div>
+            </div>
+
+            <div class="instruction-step">
+                <div class="step-number">2️⃣</div>
+                <div class="step-content">
+                    <div class="step-title">Compartilhamento</div>
+                    <div class="step-description">Toque no ícone de compartilhamento (flecha em caixa)</div>
+                </div>
+            </div>
+
+            <div class="instruction-step">
+                <div class="step-number">3️⃣</div>
+                <div class="step-content">
+                    <div class="step-title">Role para Baixo</div>
+                    <div class="step-description">Procure por "Adicionar à Tela Inicial"</div>
+                </div>
+            </div>
+
+            <div class="instruction-step">
+                <div class="step-number">4️⃣</div>
+                <div class="step-content">
+                    <div class="step-title">Personalizar Nome</div>
+                    <div class="step-description">Escolha o nome e toque em "Adicionar"</div>
+                </div>
+            </div>
+
+            <div class="instruction-step">
+                <div class="step-number">5️⃣</div>
+                <div class="step-content">
+                    <div class="step-title">Confirmação Final</div>
+                    <div class="step-description">O app será adicionado à sua tela inicial</div>
+                </div>
+            </div>
+
+            <div class="ios-modal-footer">
+                <button class="ios-confirm-btn" onclick="app.closeIOSInstructions()">
+                    ✅ Entendi, Vamos Começar!
+                </button>
+            </div>
         </div>
     </div>
 

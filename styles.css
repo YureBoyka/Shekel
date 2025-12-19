@@ -117,6 +117,23 @@ body {
     transform: scale(1.05);
 }
 
+#installBtn {
+    animation: installBtnPulse 2s ease-in-out infinite;
+}
+
+#installBtn:hover {
+    animation: none;
+}
+
+@keyframes installBtnPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
 /* Navigation Tabs */
 .nav-tabs {
     display: flex;
@@ -1113,6 +1130,168 @@ body {
     color: #4CAF50;
 }
 
+/* ===== iOS Instructions Modal ===== */
+.ios-instructions {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s ease;
+    overflow-y: auto;
+    display: none;
+}
+
+.ios-instructions.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ios-modal-content {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    position: relative;
+    color: var(--white);
+}
+
+.ios-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.ios-modal-header h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+    color: var(--white);
+}
+
+.ios-close-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: var(--white);
+    font-size: 28px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.ios-close-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+.instruction-step {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.instruction-step:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateX(4px);
+}
+
+.step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: var(--accent);
+    color: var(--primary);
+    border-radius: 50%;
+    font-size: 24px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.step-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.step-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--white);
+}
+
+.step-description {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.5;
+}
+
+.ios-modal-footer {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    gap: 12px;
+    flex-direction: column;
+}
+
+.ios-confirm-btn {
+    background: var(--accent);
+    color: var(--primary);
+    border: none;
+    padding: 14px 24px;
+    border-radius: var(--radius);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(255, 184, 28, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.ios-confirm-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255, 184, 28, 0.4);
+}
+
+.ios-confirm-btn:active {
+    transform: translateY(0);
+}
+
+.ios-info-message {
+    background: rgba(255, 255, 255, 0.1);
+    border-left: 4px solid var(--accent);
+    padding: 12px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
 @media (max-width: 480px) {
     .app-content {
         padding: 12px;
@@ -1157,5 +1336,35 @@ body {
     .btn-primary {
         width: 100%;
         margin-bottom: 12px;
+    }
+
+    /* iOS Modal Mobile */
+    .ios-modal-content {
+        width: 95%;
+        max-height: 95vh;
+        padding: 16px;
+    }
+
+    .ios-modal-header h2 {
+        font-size: 20px;
+    }
+
+    .step-number {
+        width: 44px;
+        height: 44px;
+        font-size: 20px;
+    }
+
+    .step-title {
+        font-size: 14px;
+    }
+
+    .step-description {
+        font-size: 12px;
+    }
+
+    .ios-confirm-btn {
+        padding: 12px 20px;
+        font-size: 14px;
     }
 }

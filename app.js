@@ -24,6 +24,7 @@ class ShekelApp {
     // Inicialização da app
     init() {
         this.setupEventListeners();
+        this.setupPWA();
         this.carregarDadosUsuario();
         // Carregar moeda selecionada no select
         const moedaSelect = document.getElementById('moedaSelect');
@@ -49,6 +50,80 @@ class ShekelApp {
     saveData() {
         localStorage.setItem('shekel_data', JSON.stringify(this.data));
         this.showToast('✅ Dados salvos automaticamente', 'success');
+    }
+
+    // ===== PWA - Instalação =====
+    setupPWA() {
+        // Detectar se pode instalar
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            this.deferredPrompt = e;
+            this.showInstallButton();
+        });
+
+        // Detectar se foi instalado
+        window.addEventListener('appinstalled', () => {
+            this.showToast('✅ App instalado com sucesso!', 'success');
+            this.deferredPrompt = null;
+        });
+
+        // Detectar plataforma
+        this.checkPlatform();
+    }
+
+    checkPlatform() {
+        const ua = navigator.userAgent;
+        this.isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+        this.isAndroid = /Android/.test(ua);
+        this.isWindows = /Windows/.test(ua);
+        this.isMobile = this.isIOS || this.isAndroid || /Mobile|Android/.test(ua);
+    }
+
+    showInstallButton() {
+        const installBtn = document.getElementById('installBtn');
+        if (installBtn) {
+            installBtn.style.display = 'block';
+            installBtn.addEventListener('click', () => this.installApp());
+        }
+    }
+
+    installApp() {
+        if (this.isIOS) {
+            this.showIOSInstructions();
+        } else if (this.deferredPrompt) {
+            this.deferredPrompt.prompt();
+            this.deferredPrompt.userChoice.then((choiceResult) => {
+                if (choiceResult.outcome === 'accepted') {
+                    this.showToast('✅ Processo de instalação iniciado!', 'success');
+                }
+                this.deferredPrompt = null;
+            });
+        }
+    }
+
+    showIOSInstructions() {
+        const instructionsModal = document.getElementById('iosInstructionsModal');
+        if (instructionsModal) {
+            instructionsModal.classList.add('show');
+        } else {
+            // Se modal não existir, mostrar um alert
+            alert(`📱 INSTALAR NO iPhone/iPad:
+
+1. Abra este app no Safari
+2. Toque no ícone de Compartilhamento (flecha para cima em uma caixa)
+3. Role para baixo e toque em "Adicionar à Tela Inicial"
+4. Toque em "Adicionar"
+5. Pronto! O app aparecerá na sua tela inicial
+
+Agora você pode usar Shekel offline e como um app nativo! 🎉`);
+        }
+    }
+
+    closeIOSInstructions() {
+        const instructionsModal = document.getElementById('iosInstructionsModal');
+        if (instructionsModal) {
+            instructionsModal.classList.remove('show');
+        }
     }
 
     // ===== Event Listeners =====
