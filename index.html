@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shekel - Sistema de Controle Financeiro Familiar">
+    <meta name="theme-color" content="#1F4E78">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Shekel">
+    
+    <title>Shekel - Controle Financeiro Familiar</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%231F4E78' width='192' height='192'/><text x='96' y='140' font-size='120' font-weight='bold' text-anchor='middle' fill='white'>₪</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-top">
+                <div class="logo-container">
+                    <h1 class="logo">💰 Shekel</h1>
+                </div>
+                <div class="header-actions">
+                    <button id="syncBtn" class="btn-icon" title="Sincronizar dados">
+                        <span class="icon">🔄</span>
+                    </button>
+                    <button id="settingsBtn" class="btn-icon" title="Configurações">
+                        <span class="icon">⚙️</span>
+                    </button>
+                </div>
+            </div>
+            <nav class="nav-tabs">
+                <button class="nav-tab active" data-tab="dashboard">📊 Dashboard</button>
+                <button class="nav-tab" data-tab="salarios">💼 Salários</button>
+                <button class="nav-tab" data-tab="gastos">💸 Gastos</button>
+                <button class="nav-tab" data-tab="investimentos">📈 Investimentos</button>
+                <button class="nav-tab" data-tab="lazer">🎮 Lazer</button>
+                <button class="nav-tab" data-tab="planejamento">🎯 Planejamento</button>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-content">
+            <!-- Dashboard Tab -->
+            <section id="dashboard" class="tab-content active">
+                <div class="dashboard-header">
+                    <h2>Dashboard Financeiro</h2>
+                    <select id="monthFilter" class="month-filter">
+                        <option value="atual">Mês Atual</option>
+                        <option value="ultimos3">Últimos 3 Meses</option>
+                        <option value="ultimos6">Últimos 6 Meses</option>
+                        <option value="ano">Ano Inteiro</option>
+                    </select>
+                </div>
+
+                <div class="indicators-grid">
+                    <div class="indicator-card positive">
+                        <div class="indicator-label">Renda Total</div>
+                        <div class="indicator-value" id="indicatorRenda">R$ 0,00</div>
+                        <div class="indicator-detail">Salários + Investimentos</div>
+                    </div>
+                    <div class="indicator-card negative">
+                        <div class="indicator-label">Gastos Totais</div>
+                        <div class="indicator-value" id="indicatorGastos">R$ 0,00</div>
+                        <div class="indicator-detail">Todas as categorias</div>
+                    </div>
+                    <div class="indicator-card warning">
+                        <div class="indicator-label">Gastos Lazer</div>
+                        <div class="indicator-value" id="indicatorLazer">R$ 0,00</div>
+                        <div class="indicator-detail">Entretenimento</div>
+                    </div>
+                    <div class="indicator-card info">
+                        <div class="indicator-label">Saldo Total</div>
+                        <div class="indicator-value" id="indicatorSaldo">R$ 0,00</div>
+                        <div class="indicator-detail">Renda - Gastos - Lazer</div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>Receita vs Gastos</h3>
+                        <canvas id="chartReceitaGastos"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Distribuição de Gastos</h3>
+                        <canvas id="chartDistribuicao"></canvas>
+                    </div>
+                </div>
+
+                <div class="analysis-section">
+                    <h3>Análise Financeira</h3>
+                    <div class="analysis-grid">
+                        <div class="analysis-item">
+                            <span class="analysis-label">% Gastos</span>
+                            <span class="analysis-value" id="percentualGastos">0%</span>
+                        </div>
+                        <div class="analysis-item">
+                            <span class="analysis-label">Economia Potencial</span>
+                            <span class="analysis-value" id="economia">R$ 0,00</span>
+                        </div>
+                        <div class="analysis-item">
+                            <span class="analysis-label">Saúde Financeira</span>
+                            <span class="analysis-value" id="saude">Bom</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Salários Tab -->
+            <section id="salarios" class="tab-content">
+                <div class="content-header">
+                    <h2>Controle de Salários</h2>
+                    <button class="btn-primary" id="addSalarioBtn">+ Adicionar Salário</button>
+                </div>
+                <div id="salariosList" class="list-container"></div>
+            </section>
+
+            <!-- Gastos Tab -->
+            <section id="gastos" class="tab-content">
+                <div class="content-header">
+                    <h2>Controle de Gastos</h2>
+                    <button class="btn-primary" id="addGastoBtn">+ Adicionar Gasto</button>
+                </div>
+                <div id="gastosList" class="list-container"></div>
+            </section>
+
+            <!-- Investimentos Tab -->
+            <section id="investimentos" class="tab-content">
+                <div class="content-header">
+                    <h2>Controle de Investimentos</h2>
+                    <button class="btn-primary" id="addInvestimentoBtn">+ Adicionar Investimento</button>
+                </div>
+                <div id="investimentosList" class="list-container"></div>
+            </section>
+
+            <!-- Lazer Tab -->
+            <section id="lazer" class="tab-content">
+                <div class="content-header">
+                    <h2>Gastos com Lazer</h2>
+                    <button class="btn-primary" id="addLazerBtn">+ Adicionar Gasto</button>
+                </div>
+                <div id="lazerList" class="list-container"></div>
+            </section>
+
+            <!-- Planejamento Tab -->
+            <section id="planejamento" class="tab-content">
+                <div class="content-header">
+                    <h2>Planejamento Familiar</h2>
+                    <button class="btn-primary" id="addMetaBtn">+ Adicionar Meta</button>
+                </div>
+                
+                <div class="planning-grid">
+                    <div class="planning-card">
+                        <h3>👤 Dados Pessoais</h3>
+                        <form id="userForm" class="user-form">
+                            <div class="form-group">
+                                <label class="form-label">Seu Nome</label>
+                                <input type="text" id="userName" class="form-input" placeholder="Digite seu nome completo">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email (opcional)</label>
+                                <input type="email" id="userEmail" class="form-input" placeholder="seu@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Telefone (opcional)</label>
+                                <input type="tel" id="userPhone" class="form-input" placeholder="(XX) XXXXX-XXXX">
+                            </div>
+                            <button type="button" class="form-btn-submit" onclick="app.salvarDadosUsuario()">💾 Salvar Dados</button>
+                        </form>
+                    </div>
+
+                    <div class="planning-card">
+                        <h3>🎯 Metas de Poupança</h3>
+                        <div id="metasList" class="metas-list"></div>
+                    </div>
+                </div>
+
+                <div class="planning-grid">
+                    <div class="planning-card">
+                        <h3>💰 Orçamento Familiar</h3>
+                        <div class="orcamento-header">
+                            <button class="btn-primary" onclick="app.openAddOrcamento()" style="width: 100%; margin-bottom: 12px;">+ Adicionar Categoria Orçada</button>
+                        </div>
+                        <div id="orcamentoList" class="orcamento-list"></div>
+                    </div>
+
+                    <div class="planning-card">
+                        <h3>📊 Resumo de Poupança</h3>
+                        <div class="poupanca-resumo">
+                            <div class="poupanca-item">
+                                <span class="poupanca-label">Total Poupado</span>
+                                <span class="poupanca-valor" id="totalPoupado">R$ 0,00</span>
+                            </div>
+                            <div class="poupanca-item">
+                                <span class="poupanca-label">Meta Geral</span>
+                                <span class="poupanca-valor" id="metaGeral">R$ 0,00</span>
+                            </div>
+                            <div class="poupanca-item">
+                                <span class="poupanca-label">% de Progresso</span>
+                                <span class="poupanca-valor" id="progressoMeta">0%</span>
+                            </div>
+                            <div class="poupanca-item">
+                                <span class="poupanca-label">Orçamento Planejado</span>
+                                <span class="poupanca-valor" id="orcamentoTotal">R$ 0,00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal para adicionar registros -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Modal de Configurações -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="app.closeSettingsModal()">&times;</span>
+            <h3>⚙️ Configurações</h3>
+            
+            <div class="settings-section">
+                <h4>� Moeda</h4>
+                <label class="form-label">Selecione a moeda da aplicação:</label>
+                <select id="moedaSelect" class="form-input" onchange="app.salvarMoeda(this.value)">
+                    <option value="BRL">🇧🇷 Real Brasileiro (BRL)</option>
+                    <option value="USD">🇺🇸 Dólar Americano (USD)</option>
+                    <option value="EUR">🇪🇺 Euro (EUR)</option>
+                    <option value="GBP">🇬🇧 Libra Esterlina (GBP)</option>
+                    <option value="JPY">🇯🇵 Iene Japonês (JPY)</option>
+                    <option value="AUD">🇦🇺 Dólar Australiano (AUD)</option>
+                    <option value="CAD">🇨🇦 Dólar Canadense (CAD)</option>
+                    <option value="CHF">🇨🇭 Franco Suíço (CHF)</option>
+                    <option value="CNY">🇨🇳 Yuan Chinês (CNY)</option>
+                    <option value="INR">🇮🇳 Rupia Indiana (INR)</option>
+                </select>
+            </div>
+
+            <div class="settings-section">
+                <h4>�💾 Gerenciamento de Dados</h4>
+                <button class="btn-primary" onclick="app.syncData()" style="width: 100%; margin-bottom: 12px;">
+                    🔄 Fazer Backup dos Dados
+                </button>
+                <div class="settings-divider"></div>
+                <label class="form-label">📥 Restaurar Backup</label>
+                <input type="file" id="backupFile" class="form-input" accept=".json" onchange="app.restaurarBackup(event)">
+                <small style="color: #666; margin-top: 8px; display: block;">Selecione um arquivo JSON de backup para restaurar seus dados</small>
+            </div>
+
+            <div class="settings-section">
+                <h4>🗑️ Dados</h4>
+                <button class="btn-danger" onclick="if(confirm('Tem certeza? Todos os dados serão deletados!')) { app.limparTodosDados(); }">
+                    🗑️ Limpar Todos os Dados
+                </button>
+            </div>
+
+            <div class="settings-section">
+                <h4>ℹ️ Informações</h4>
+                <p style="font-size: 13px; color: #666; line-height: 1.6;">
+                    <strong>Shekel v1.0</strong><br>
+                    Aplicação de controle financeiro familiar<br>
+                    Desenvolvido para prosperidade e planejamento<br><br>
+                    Todos os dados são armazenados localmente no seu dispositivo e nunca são enviados para servidores.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').catch(err => console.log('SW registration failed', err));
+        }
+    </script>
+</body>
+</html>
