@@ -1,13 +1,13 @@
 // Service Worker para Shekel - Controle Financeiro Familiar
 // Permite funcionamento offline e sincronização automática
 
-const CACHE_NAME = 'shekel-v1';
+const CACHE_NAME = 'shekel-v2';
 const urlsToCache = [
-    '/',
-    '/index.html',
-    '/styles.css',
-    '/app.js',
-    '/manifest.json'
+    './',
+    './index.html',
+    './styles.css',
+    './app.js',
+    './manifest.json'
 ];
 
 // Instalação do Service Worker
@@ -75,7 +75,7 @@ self.addEventListener('fetch', event => {
                             return response;
                         }
                         // Se não estiver em cache, retornar página offline
-                        return caches.match('/index.html');
+                        return caches.match('./index.html');
                     });
             })
     );

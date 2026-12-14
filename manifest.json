@@ -2,8 +2,8 @@
   "name": "Shekel - Controle Financeiro Familiar",
   "short_name": "Shekel",
   "description": "💰 Aplicação profissional de controle financeiro familiar. Funciona 100% offline, salva dados localmente, com gráficos, orçamento, metas e suporte a múltiplas moedas.",
-  "start_url": "/index.html",
-  "scope": "/",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#ffffff",
@@ -61,7 +61,7 @@
       "name": "Dashboard",
       "short_name": "Dashboard",
       "description": "Ir para o Dashboard",
-      "url": "/index.html?tab=dashboard",
+      "url": "./index.html?tab=dashboard",
       "icons": [
         {
           "src": "data:image/svg+xml,<svg viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'><rect fill='%231F4E78' width='96' height='96' rx='20'/><text x='48' y='70' font-size='60' font-weight='bold' text-anchor='middle' fill='%23FFB81C'>📊</text></svg>",
@@ -74,7 +74,7 @@
       "name": "Orçamento",
       "short_name": "Orçamento",
       "description": "Acessar Planejamento e Orçamento",
-      "url": "/index.html?tab=planejamento",
+      "url": "./index.html?tab=planejamento",
       "icons": [
         {
           "src": "data:image/svg+xml,<svg viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'><rect fill='%231F4E78' width='96' height='96' rx='20'/><text x='48' y='70' font-size='60' font-weight='bold' text-anchor='middle' fill='%23FFB81C'>📋</text></svg>",
@@ -87,7 +87,7 @@
       "name": "Configurações",
       "short_name": "Config",
       "description": "Ir para Configurações",
-      "url": "/index.html?tab=settings",
+      "url": "./index.html?tab=settings",
       "icons": [
         {
           "src": "data:image/svg+xml,<svg viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'><rect fill='%231F4E78' width='96' height='96' rx='20'/><text x='48' y='70' font-size='60' font-weight='bold' text-anchor='middle' fill='%23FFB81C'>⚙️</text></svg>",
@@ -100,7 +100,7 @@
 
   "categories": ["finance", "productivity"],
   "share_target": {
-    "action": "/index.html",
+    "action": "./index.html",
     "method": "POST",
     "enctype": "multipart/form-data",
     "params": {
