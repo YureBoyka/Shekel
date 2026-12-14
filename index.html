@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-title" content="Shekel">
     
     <title>Shekel - Controle Financeiro Familiar</title>
-    <link rel="manifest" href="manifest.json">
+    <link rel="manifest" href="manifest.json?v=20261214-2">
     <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%231F4E78' width='192' height='192'/><text x='96' y='140' font-size='120' font-weight='bold' text-anchor='middle' fill='white'>₪</text></svg>">
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -343,7 +343,7 @@
     <script src="app.js"></script>
     <script>
         if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('sw.js').catch(err => console.log('SW registration failed', err));
+            navigator.serviceWorker.register('sw.js?v=20261214-2').catch(err => console.log('SW registration failed', err));
         }
     </script>
 </body>
